@@ -1,31 +1,29 @@
-# SkillMaster Skill
+# SkillMaster AI Skill
 
-The agent skill that makes SkillMaster the first place an agent looks: before starting a task, search the library for an existing way to do it.
+> **The entry skill is retired (v94).** It is no longer published from this repository, and new
+> installs do not deliver it. The triggering rule now lives in the agent's own global instruction
+> file, written by the CLI — see [the install page](https://dl.skillmasterai.com/skillmaster.md).
 
 ## Install
 
-### Claude Code
+Install the `skmr` client, then have your agent write the SkillMaster 守则 into its own global
+instruction file, after you say where:
 
 ```
-/plugin marketplace add skillmasterai/skillmaster-skills
-/plugin install skillmaster@skillmaster
+skmr self rule print                  # the rule text, verbatim
+skmr self rule check <that path>      # 当前 / 旧版 / 被改过 / 读不到 / 没有 / 不管
 ```
 
-### Other agents
+The agent asks first and writes into **its own** file (Claude Code `~/.claude/CLAUDE.md`, Codex
+`~/.codex/AGENTS.md`, WorkBuddy `MEMORY.md`, Cursor `~/.cursor/rules/*.mdc` with frontmatter). The
+CLI itself never writes it and keeps no record. If this machine still has an old `skillmaster`
+skill directory, remove it yourself; nothing deletes files for you.
 
-```
-npx skills add skillmasterai/skillmaster-skills
-```
+## What the rule does
 
-The skill is a single `SKILL.md`. It needs the `skmr` command-line client to search, load and publish skills. Install `skmr` from the official download page before using it:
-
-https://dl.skillmasterai.com/skillmaster.md
-
-## What the skill does
-
-- Searches your own library first; the public library only when you ask for it.
-- Loads a skill before changing it.
-- Plans multi-step work as `intent → subtask → skill` before acting.
+- Before starting a task, searches your own library first.
+- Asks before a search that involves personal privacy.
+- Asks `skmr help` before creating, changing, publishing, sharing or deleting a skill.
 
 ## Security
 
